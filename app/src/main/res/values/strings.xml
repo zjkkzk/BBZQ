@@ -632,6 +632,10 @@
     <string name="playback_transparent_status_bar_summary">视频详情页延伸到状态栏并将其设为透明；部分系统仍会显示状态栏图标。</string>
     <string name="playback_portrait_control_title">隐藏播放器竖屏按钮</string>
     <string name="playback_portrait_control_summary">隐藏播放器控制层中的「竖屏」切换按钮。</string>
+    <string name="playback_default_speed_title">默认播放倍速</string>
+    <string name="playback_default_speed_summary">打开视频时自动应用下方设定的倍速；进入后仍可手动调整，且不影响长按倍速。</string>
+    <string name="playback_default_speed_value_title">默认倍速数值</string>
+    <string name="playback_default_speed_value_summary">当前：%1$.1f 倍</string>
     <string name="playback_triple_speed_title">解锁播放器 3 倍速</string>
     <string name="playback_triple_speed_summary">3 倍速由服务端灰度控制，开启后强制进入实验组：倍速菜单新增 3.0x，并取消 50 帧限制。</string>
     <string name="playback_long_press_speed_lock_title">长按倍速锁定</string>

@@ -585,6 +585,10 @@
     <string name="playback_transparent_status_bar_summary">Extends the video page under the status bar and makes it transparent. Some systems may still show status bar icons.</string>
     <string name="playback_portrait_control_title">Hide player portrait button</string>
     <string name="playback_portrait_control_summary">Hides the portrait switch button in the player controls.</string>
+    <string name="playback_default_speed_title">Default playback speed</string>
+    <string name="playback_default_speed_summary">Applies the speed below when opening a video. You can still change it manually, and long-press speed is unaffected.</string>
+    <string name="playback_default_speed_value_title">Default speed</string>
+    <string name="playback_default_speed_value_summary">Current: %1$.1fx</string>
     <string name="playback_triple_speed_title">Unlock 3x playback speed</string>
     <string name="playback_triple_speed_summary">3x speed is a server-side A/B test. Turning this on forces the test group: the speed menu gets a 3.0x tier and the 50 fps limit is removed.</string>
     <string name="playback_long_press_speed_lock_title">Lock long-press speed</string>

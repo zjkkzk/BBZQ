@@ -45,6 +45,7 @@ import io.github.bbzq.feats.hook.player.AiDeclaredVideoHook
 import io.github.bbzq.feats.hook.player.AllowMiniPlayHook
 import io.github.bbzq.feats.hook.player.AutoLikeHook
 import io.github.bbzq.feats.hook.player.BackgroundPlayHook
+import io.github.bbzq.feats.hook.player.DefaultPlaybackSpeedHook
 import io.github.bbzq.feats.hook.player.LongPressSpeedLockHook
 import io.github.bbzq.feats.hook.player.MediaSessionFixHook
 import io.github.bbzq.feats.hook.player.PlayArcConfHook
@@ -250,6 +251,7 @@ object RoamingRuntime {
                 ::VideoDetailRelateFilterHook,
                 ::VideoMentionHook,
                 ::PlayerUiHook,
+                ::DefaultPlaybackSpeedHook,
                 ::TripleSpeedHook,
                 ::LongPressSpeedLockHook,
                 ::TryFreeQualityHook,
