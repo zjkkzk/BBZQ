@@ -64,11 +64,13 @@ internal enum class HookStage {
 
 fun RoamingEnv.hookBefore(executable: Executable, hooker: Hooker): Boolean {
     if (!markHookInstalled(HookStage.BEFORE, executable, hooker)) return false
+    val stats = HookHealthTracker.currentStats()
     return runCatching {
         executable.isAccessible = true
         xposed.hook(executable)
             .setExceptionMode(XposedInterface.ExceptionMode.PASSTHROUGH)
             .intercept { chain ->
+                stats?.recordHit()
                 val param = MethodHookParam(
                     chain = chain,
                     executable = executable,
@@ -78,6 +80,7 @@ fun RoamingEnv.hookBefore(executable: Executable, hooker: Hooker): Boolean {
                 runCatching {
                     hooker(param)
                 }.onFailure { throwable ->
+                    stats?.recordRuntimeError(throwable)
                     log("Hook before failed at ${executable.declaringClass.name}.${executable.name}", throwable)
                 }
                 if (param.shouldReturnEarly()) {
@@ -86,9 +89,11 @@ fun RoamingEnv.hookBefore(executable: Executable, hooker: Hooker): Boolean {
                     chain.proceed(param.args.toTypedArray())
                 }
             }
+        stats?.recordInstallSuccess()
         true
     }.getOrElse { throwable ->
         unmarkHookInstalled(HookStage.BEFORE, executable, hooker)
+        stats?.recordInstallFailure(throwable)
         log("Failed to register hookBefore at ${executable.declaringClass.name}.${executable.name}", throwable)
         false
     }
@@ -96,11 +101,13 @@ fun RoamingEnv.hookBefore(executable: Executable, hooker: Hooker): Boolean {
 
 fun RoamingEnv.hookAfter(executable: Executable, hooker: Hooker): Boolean {
     if (!markHookInstalled(HookStage.AFTER, executable, hooker)) return false
+    val stats = HookHealthTracker.currentStats()
     return runCatching {
         executable.isAccessible = true
         xposed.hook(executable)
             .setExceptionMode(XposedInterface.ExceptionMode.PASSTHROUGH)
             .intercept { chain ->
+                stats?.recordHit()
                 val param = MethodHookParam(
                     chain = chain,
                     executable = executable,
@@ -112,13 +119,16 @@ fun RoamingEnv.hookAfter(executable: Executable, hooker: Hooker): Boolean {
                 runCatching {
                     hooker(param)
                 }.onFailure { throwable ->
+                    stats?.recordRuntimeError(throwable)
                     log("Hook after failed at ${executable.declaringClass.name}.${executable.name}", throwable)
                 }
                 safeCoerceResult(executable, param.result)
             }
+        stats?.recordInstallSuccess()
         true
     }.getOrElse { throwable ->
         unmarkHookInstalled(HookStage.AFTER, executable, hooker)
+        stats?.recordInstallFailure(throwable)
         log("Failed to register hookAfter at ${executable.declaringClass.name}.${executable.name}", throwable)
         false
     }
@@ -126,11 +136,13 @@ fun RoamingEnv.hookAfter(executable: Executable, hooker: Hooker): Boolean {
 
 fun RoamingEnv.replace(executable: Executable, replacer: Replacer): Boolean {
     if (!markHookInstalled(HookStage.REPLACE, executable, replacer)) return false
+    val stats = HookHealthTracker.currentStats()
     return runCatching {
         executable.isAccessible = true
         xposed.hook(executable)
             .setExceptionMode(XposedInterface.ExceptionMode.PASSTHROUGH)
             .intercept { chain ->
+                stats?.recordHit()
                 val param = MethodHookParam(
                     chain = chain,
                     executable = executable,
@@ -140,14 +152,17 @@ fun RoamingEnv.replace(executable: Executable, replacer: Replacer): Boolean {
                 val computed = runCatching {
                     replacer(param)
                 }.getOrElse { throwable ->
+                    stats?.recordRuntimeError(throwable)
                     log("Hook replace failed at ${executable.declaringClass.name}.${executable.name}, invoking original", throwable)
                     return@intercept chain.proceed(param.args.toTypedArray())
                 }
                 safeCoerceResult(executable, computed)
             }
+        stats?.recordInstallSuccess()
         true
     }.getOrElse { throwable ->
         unmarkHookInstalled(HookStage.REPLACE, executable, replacer)
+        stats?.recordInstallFailure(throwable)
         log("Failed to register replace at ${executable.declaringClass.name}.${executable.name}", throwable)
         false
     }
@@ -155,22 +170,27 @@ fun RoamingEnv.replace(executable: Executable, replacer: Replacer): Boolean {
 
 fun RoamingEnv.intercept(executable: Executable, block: (XposedInterface.Chain) -> Any?): Boolean {
     if (!markHookInstalled(HookStage.INTERCEPT, executable, block)) return false
+    val stats = HookHealthTracker.currentStats()
     return runCatching {
         executable.isAccessible = true
         xposed.hook(executable)
             .setExceptionMode(XposedInterface.ExceptionMode.PASSTHROUGH)
             .intercept { chain ->
+                stats?.recordHit()
                 val res = runCatching {
                     block(chain)
                 }.getOrElse { throwable ->
+                    stats?.recordRuntimeError(throwable)
                     log("Hook intercept failed at ${executable.declaringClass.name}.${executable.name}", throwable)
                     chain.proceed(chain.getArgs().toTypedArray())
                 }
                 safeCoerceResult(executable, res)
             }
+        stats?.recordInstallSuccess()
         true
     }.getOrElse { throwable ->
         unmarkHookInstalled(HookStage.INTERCEPT, executable, block)
+        stats?.recordInstallFailure(throwable)
         log("Failed to register intercept at ${executable.declaringClass.name}.${executable.name}", throwable)
         false
     }

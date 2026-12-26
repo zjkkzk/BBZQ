@@ -517,6 +517,14 @@
     <string name="symbol_cache_refresh_no_status">暂无扫描结果。请先启动哔哩哔哩，或点击此项重新扫描。</string>
     <string name="symbol_cache_refresh_no_report">暂无混淆扫描报告。</string>
     <string name="symbol_cache_refresh_summary_with_time">%1$s\n更新时间：%2$s</string>
+    <string name="hook_health_title">Hook 健康度检测</string>
+    <string name="hook_health_dialog_title">Hook 健康度检测</string>
+    <string name="hook_health_no_stats">当前进程暂无 Hook 统计，请在哔哩哔哩内打开设置查看。</string>
+    <string name="hook_health_summary">已生效 %1$d · 待触发 %2$d · 异常 %3$d · 跳过 %4$d</string>
+    <string name="hook_health_filter_issues">只看异常</string>
+    <string name="hook_health_filter_all">显示全部</string>
+    <string name="hook_health_copy_report">复制报告</string>
+    <string name="hook_health_report_copied">已复制 Hook 健康度报告</string>
     <string name="symbol_cache_refresh_dialog_title">混淆扫描缓存</string>
     <string name="symbol_cache_refresh_dialog_message">当前扫描结果：\n%1$s\n\n</string>
     <string name="symbol_cache_refresh_confirm">清除并重扫</string>

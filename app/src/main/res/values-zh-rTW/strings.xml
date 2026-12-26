@@ -485,6 +485,14 @@
     <string name="symbol_cache_refresh_no_status">暫無掃描結果。請先啟動嗶哩嗶哩，或點擊此項重新掃描。</string>
     <string name="symbol_cache_refresh_no_report">暫無掃描報告。</string>
     <string name="symbol_cache_refresh_summary_with_time">%1$s\n更新時間：%2$s</string>
+    <string name="hook_health_title">Hook 健康度檢測</string>
+    <string name="hook_health_dialog_title">Hook 健康度檢測</string>
+    <string name="hook_health_no_stats">目前程序暫無 Hook 統計，請在嗶哩嗶哩內開啟設定檢視。</string>
+    <string name="hook_health_summary">已生效 %1$d · 待觸發 %2$d · 異常 %3$d · 略過 %4$d</string>
+    <string name="hook_health_filter_issues">只看異常</string>
+    <string name="hook_health_filter_all">顯示全部</string>
+    <string name="hook_health_copy_report">複製報告</string>
+    <string name="hook_health_report_copied">已複製 Hook 健康度報告</string>
     <string name="symbol_cache_refresh_dialog_title">掃描快取</string>
     <string name="symbol_cache_refresh_dialog_message">目前掃描結果：\n%1$s\n\n</string>
     <string name="symbol_cache_refresh_confirm">清除並重掃</string>

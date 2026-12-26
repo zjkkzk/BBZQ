@@ -297,7 +297,10 @@ object RoamingRuntime {
         activeHooks = hooks.map { it(env) }
         activeHooks.forEach { hook ->
             runCatching { hook.startOnce() }
-                .onFailure { env.log("Hook failed: ${hook.javaClass.simpleName}", it) }
+                .onFailure {
+                    HookHealthTracker.recordStartFailure(hook.javaClass.simpleName, it)
+                    env.log("Hook failed: ${hook.javaClass.simpleName}", it)
+                }
         }
 
         if (processScope == ProcessScope.WEB) {
@@ -479,7 +482,14 @@ abstract class BaseRoamingHook(
             if (!startedWhileAllowed.compareAndSet(false, true)) return
             started.set(true)
         }
-        startHook()
+        val tag = javaClass.simpleName
+        HookHealthTracker.withTag(tag) {
+            try {
+                startHook()
+            } finally {
+                HookHealthTracker.recordInstalledFlag(tag, isInstalled)
+            }
+        }
     }
 
     abstract fun startHook()
